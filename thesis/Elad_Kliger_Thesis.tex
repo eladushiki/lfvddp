@@ -10,9 +10,8 @@ aps, physrev,
 \def\thesis{}
 \input{common/headers/preamble}
 
-% Paper sections use paths relative to the paper's top-level directory.
-% Search there when those shared sections are compiled as part of the thesis.
-\graphicspath{{../paper/}}
+% Keep thesis-specific images relative to the shared compilation root.
+\graphicspath{{thesis/}}
 
 \newcommand{\SB}[1]{\textbf{\textcolor{blue}{[SB: #1]}}}
 \newcommand{\EK}[1]{\textbf{\textcolor{red}{[EK: #1]}}}
@@ -48,9 +47,9 @@ aps, physrev,
 % Article intro
 % =============================================================================
 
-\includefullpage[1]{intro/elad-thesis-title-page.pdf}
+\includefullpage[1]{thesis/intro/elad-thesis-title-page.pdf}
 
-\subfile{intro/acknowledgements.tex}
+\subfile{thesis/intro/acknowledgements.tex}
 \newpage
 
 \tableofcontents
