@@ -26,6 +26,12 @@
 *.bcf
 *.run.xml
 
+## Beamer
+*.nav
+*.snm
+*.bcf
+*.run.xml
+
 # IDE
 .vscode/
 **.code-workspace
