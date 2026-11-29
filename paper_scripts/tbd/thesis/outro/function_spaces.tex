@@ -7,31 +7,31 @@
 \subsection{Function Spaces}
 
 \subsubsection{\gls{nn} Structure in Multiple Dimensions}
-Moving to 2 or more dimensions, an over simplistic \gls{nn} structure would not be able to fit to signal shapes as easily. Taking, for example, a 2D gaussian signal over a flat background surface. A single neuron would express a 2D sigmoid, so expressing a step up and down shape requires two of them. As seen in Figure~\ref{fig:nn-approximations-for-a-2d-gaussian}, the best case scenario is heavily affected by the architecture. From our trials, it's to the point that having insufficient expressivity of the network causes the result to not detect the signal shape at all.
+In two or more dimensions, a simple \gls{nn} architecture may not represent the signal adequately. Consider a two-dimensional Gaussian signal on a flat background. A single neuron produces a two-dimensional sigmoid, so two neurons are needed to describe a rise followed by a fall. Figure~\ref{fig:nn-approximations-for-a-2d-gaussian} illustrates the strong dependence of the best approximation on the architecture. In our trials, insufficient network expressivity can prevent detection of the signal shape altogether.
 
 \begin{figure}
     \addpic{thesis/outro/gaussian-approximation-with-neurons.jpeg}
-    \caption{Theoretic approximations of a 2D gaussian made with various \gls{nn} architectures. Top left: the gaussian to approximate. Top right and bottom left: best output of a fully connected, one hidden layer \gls{nn} with sigmoid activation and 4 and 8 neurons in the middle layer. Bottom right: best approximation with an additional 2-neurons layer.}
+    \caption{Theoretical approximations to a two-dimensional Gaussian using different \gls{nn} architectures. Top left: the target Gaussian. Top right and bottom left: the best outputs of fully connected networks with sigmoid activation and a single hidden layer containing 4 and 8 neurons, respectively. Bottom right: the best approximation with an additional layer of 2 neurons.}
     \label{fig:nn-approximations-for-a-2d-gaussian}
 \end{figure}
 
 \subsubsection{Additional Function Spaces}
-We implemented a configurable function space from which the null and signal hypotheses are drawn. In practice, this means that the model predicting either $\param$'s or $\nparam$'s is composed of a set base orthogonal functions that span the space of the observable range, and free learnable parameters that multiply them. The accuracy and shape with which the final prediction can be describes is, of course, dependent on the number of base elements, and their type. We implemented the bases:
+We implemented configurable function spaces for the null and signal hypotheses. The model for either $\param$ or $\nparam$ is expressed as a sum of orthogonal basis functions spanning the observable range, with learnable coefficients. The number and type of basis elements determine the shapes that can be represented and the accuracy of the approximation. The implemented bases are:
 
 \begin{itemize}
-    \item Legendre polynomials, defined independently in each dimension $j \in {1, ... k}$ to be orthogonal on $[-1,1]$ and are (stretched to our domain):
+    \item Legendre polynomials, defined independently in each dimension $j \in {1, ... k}$, orthogonal on $[-1,1]$, and stretched to the observable domain:
 
     \begin{equation}
         P_n(\anyevent^j) = \frac{1}{2^n n!}\frac{d^n}{dx^n}((\anyevent^j)^2-1)^n.
     \end{equation}
     
-    \item Chebyshev polynomials, defined also dimension-wise:
+    \item Chebyshev polynomials, also defined separately in each dimension:
 
     \begin{equation}
         T_n(\anyevent^j) = \cos(n\arccos \anyevent^j)
     \end{equation}
     
-    \item Cubic B-splines, defined dimension-wise, using an ordered knot sequence $\tau_i^j$:
+    \item Cubic B-splines, defined separately in each dimension using an ordered knot sequence $\tau_i^j$:
 
     \begin{equation}
     \begin{aligned}
@@ -45,7 +45,7 @@ We implemented a configurable function space from which the null and signal hypo
     \end{aligned}
     \end{equation}
 
-    \item Bins (piecewise constant functions), for a set of evenly spaced bin edges $b_0, ... b_n$:
+    \item Bins, or piecewise constant functions, defined by evenly spaced edges $b_0, ... b_n$:
 
     \begin{equation}
         b^j(\anyevent^j) = \begin{cases}
@@ -54,15 +54,15 @@ We implemented a configurable function space from which the null and signal hypo
         \end{cases}
     \end{equation}
     
-    \item Sum of locally set sigmoids - a variation of the \gls{nn}'s output that is not degenerated around the null hypothesis.
-    \item The original \gls{nn} is retained as an option, for performance comparison, and for backward compatibility.
+    \item Sums of locally positioned sigmoids, a variation of the \gls{nn} output without degeneracy around the null hypothesis.
+    \item The original \gls{nn}, retained for performance comparisons and backward compatibility.
 \end{itemize}
 
 \subsubsection{Generalizability vs Specialization of Signal Hypotheses}
 
-From my trials running our procedure countless time with various parameters, it seems to me that there is a single most important tradeoff we need to keep in mind when setting the configuration. That is, the generalizablity of the hypothesis spaces vs their ability to be sensitive to actual signals. There are few forces that are in operation here
+Repeated trials with different parameter choices suggest that the main configuration tradeoff is between the generality of the hypothesis spaces and their sensitivity to actual signals. Several effects contribute to this tradeoff.
 
-First, the Look elsewhere effect - inherently, the more "wide" the options are for what a signal is, the more it is likely that the Poissonian statistics that govern our formulation would generate a signal-like excess at some point in the data. It is visible in Figure~\ref{fig:bkg-only-t-dist-by-number-of-basis-elements}, in which we observe the t value changing with the number of signal hypothesis' basis elements.
+First, a broader signal hypothesis increases the probability that Poisson fluctuations produce a signal-like excess somewhere in the data. This is the look-elsewhere effect. Figure~\ref{fig:bkg-only-t-dist-by-number-of-basis-elements} illustrates the change in t values as the number of basis elements in the signal hypothesis increases.
 
 \begin{figure}[htbp]
     \centering
@@ -73,15 +73,15 @@ First, the Look elsewhere effect - inherently, the more "wide" the options are f
     \begin{minipage}{0.5\textwidth}
         \addgraph{thesis/outro/look-elsewhere-bkg-only-30-splines/t_distribution_plot_4316289735974171630}
     \end{minipage}
-    \caption{Background only distributions of $t$ values. We see the approximated $\chi^2_r$ contour. Left: using a spline base with 15 elements, right: using a spline base with 30 elements. We observe the element count's change effect on the $t$ values.}
+    \caption{Background-only distributions of $t$, compared with the approximate $\chi^2_r$ curve. Left: a spline basis with 15 elements. Right: a spline basis with 30 elements. The distributions illustrate the effect of the basis size on the $t$ values.}
     \label{fig:bkg-only-t-dist-by-number-of-basis-elements}
 \end{figure}
 
-Second, we note the pre-assumptions embedded into the type and location of basis elements choice. While we previously (\cite{LastDDPPaper}) seen a similar fit among signal types, we now able to distinguish between signal shapes. In Figure~\ref{fig:look-elsewhere-significance-example} we observe a significance detection experiment we had with a 15-spline basis as the basis for the signal hypothesis space. We can see a significantly better fit, consistent across the significance range, of the resonance shaped signal vs the nonlocal one. That is assumed to be due to the assimilation of the gaussian resonance and the single spline natural shape.
+Second, the type and placement of the basis elements introduce assumptions about the signal. Whereas previous work~\cite{LastDDPPaper} found similar fits across signal types, the present configuration distinguishes between shapes. Figure~\ref{fig:look-elsewhere-significance-example} shows a significance study with a 15-spline signal basis. The resonance-shaped signal is fitted significantly better than the nonlocal signal throughout the significance range. A possible explanation is the similarity between a Gaussian resonance and the shape of a single spline.
 
 \begin{figure}
     \addgraph{thesis/outro/look-elsewhere-significance-15-splines/performance_plot_1289337612851642469}
-    \caption{A demonstration of the significance progression during one of our test runs. Signal shapes are explicitly described in Eq.~\ref{eq:signal-shapes} We ran our program and measured the significance of various signal shapes, fitting a set of 15 spline function basis for $f$ and 5 more for $\nparam$'s. The measured significance of our method's detection ability is displayed vs the analytical calculation of significance from the number of generated toy signal and background events. We can see the difference between the goodness of detection of various signals.}
+    \caption{Significance as a function of signal strength in a test run using the signal shapes of Eq.~\ref{eq:signal-shapes}. The fits use 15 spline basis functions for $f$ and 5 for $\nparam$. The measured detection significance is compared with the analytic significance calculated from the generated toy signal and background event counts. The curves illustrate the different sensitivities to the signal shapes.}
     \label{fig:look-elsewhere-significance-example}
 \end{figure}
 
