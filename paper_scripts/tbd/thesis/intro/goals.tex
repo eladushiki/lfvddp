@@ -9,18 +9,18 @@
 
 \section{Goals}
 
-In order for our formalism to be useful with real or simulated detector samples, we need to face a few differences that separate the toy models we used in our previous work and the formers' attributes.
+Applying the formalism to real or simulated detector samples requires addressing the differences between these samples and the toy models used in our previous work.
 
-We would like to develop our method to be able to
+The goals of this study are to
 \begin{itemize}
-    \item Address samples that contain more than a single observable quantity
-    \item Formulate nuisance parameters, that describe uncertainties about our system
-    \item Fix discrepancies with theory, found also in our previous work
-    \item Demonstrate operation on simulated detector data, containing more complex backgrounds
+    \item Extend the method to samples with more than one observable.
+    \item Introduce nuisance parameters to describe systematic uncertainties.
+    \item Resolve discrepancies with theory, including those found in our previous work.
+    \item Demonstrate the method on simulated detector data with more complex backgrounds.
 \end{itemize}
 
-Each of the incremental changes should be formulated, implemented in our codebase and then tested to measure the change in the detected signal significance loss (if exists) with various background and signal shapes and magnitudes.
+Each extension is to be formulated, implemented, and tested. The tests should quantify any change in the loss of detected signal significance across different background and signal shapes and magnitudes.
 
-Being able to do so, would allow us to automatically scan a large amount of histograms and potentially find signal to indicate for further research.
+These developments would enable automated scans of many histograms to identify possible signals for further investigation.
 
 \end{document}

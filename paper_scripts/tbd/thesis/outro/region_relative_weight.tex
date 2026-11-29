@@ -7,12 +7,12 @@
 \subsection{Discussion - Relative Weighing of the Regions}
 \label{disc:region_relative_weight}
 
-Theoretically, a hidden "hyperparameter" of our method is the relative weight with which the \gls{sr} and the \gls{cr} carry.
+The relative weighting of the \gls{sr} and \gls{cr} is an implicit hyperparameter of the method.
 
-In practice, all of the calculations carried in this paper weighed all samples equally, while having the same average number of samples in each region. This doesn't have to be this way, and moreover - the \gls{cr} is not constrained to have any specific number of samples in a realistic scenario.
+All calculations presented here weight the samples equally and use the same mean sample count in each region. Neither choice is required; in particular, a realistic \gls{cr} need not contain a prescribed number of samples.
 
-More than this is a controllable and non-restrictive "hyperparameter" of our calculation, this one can be optimized for best results in capturing signal effects while separating it from various system nuisance variations.
+This weighting is an adjustable hyperparameter without a fixed constraint. It could be optimized to improve signal sensitivity while separating signal effects from different systematic nuisance variations.
 
-Although possible and even simple, this is left for future work, or any individual research that would be carried out with this method.
+Although such an extension is possible and straightforward, it is left to future work or individual applications of the method.
 
 \end{document}

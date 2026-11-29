@@ -7,37 +7,37 @@
 \iftoggle{ispaper}{%
 To estimate the detection abilities of our method, we repeatedly compare pairs of samples with and without injected signals of varying shapes and strengths. For each run, we load or generate disjoint signal-region and control-region sample pairs, inject a signal into the first signal-region sample when required, and construct a reference sample by combining the two samples in each region. We fit the alternative and null hypotheses by minimizing their respective loss functions, with the signal function fixed to zero under the null hypothesis and nuisance parameters fitted when enabled. The minimized losses determine the test statistic through Eq.~\ref{eq:t_value_from_two_losses}.
 }{%
-The process is executed and evaluated as follows. The method for calculating a single $t$ value is described in Figure~\ref{alg:single_train_algorithm}.
+We evaluate the procedure through repeated runs. Figure~\ref{alg:single_train_algorithm} describes the calculation of a single $t$ value.
 
 \begin{figure*}
-\caption{Single $t$ value stochastic calculation}
+\caption{Stochastic calculation of a single $t$ value}
 \label{alg:single_train_algorithm}
 \begin{algorithmic}[1]
 
-\Statex \textit{Variables in italics are user configurable}
+\Statex \textit{Variables in italics are configurable}
 \Statex % Purely for a clean visual separation
 
-\Require Configuration of model internal parameters, $\nparam$ usage, dataset source and criteria, number of epochs
+\Require Internal model parameters, $\nparam$ usage, dataset source and selection criteria, number of epochs
 
-\State Load or generate a sample and randomly divide to $A^{SR}, B^{SR}$ of dimension $\mathit{k}$
+\State Load or generate a sample and randomly partition it into $A^{SR}, B^{SR}$ of dimension $\mathit{k}$
 
 \If{\textit{should inject signal}}
-    \State Inject the signal to $A^{SR}$
+    \State Inject the signal into $A^{SR}$
 \EndIf
 
-\State Load or generate a sample and randomly divide to $A^{CR}, B^{CR}$ of dimension $\mathit{k}$
+\State Load or generate a sample and randomly partition it into $A^{CR}, B^{CR}$ of dimension $\mathit{k}$
 \State $\text{reference}^{SR} \gets A^{SR} + B^{SR}$ and same for $CR$
 
 \State Numerator model $\gets \text{Model}(f, \nparam, \text{loss} = L^{\text{numerator}})$
 \State Denominator model $\gets \text{Model}(f = 0, \nparam, \text{loss} = L^{\text{denominator}})$
 
 \For{\textit{epoch} times}
-    \State Train a step for each model
+    \State Perform one training step for each model
 \EndFor
 
 \State $t \gets -2 \cdot (\text{numerator model final loss}) + 2 \cdot (\text{denominator model final loss})$
 
-\State Plot, document and save
+\State Plot, document, and save the results
 \State \Return $t$
 
 \end{algorithmic}

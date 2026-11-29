@@ -11,7 +11,7 @@
 
 \subsection{Beyond the Standard Model Searches}
 
-The \gls{sm} of elementary particles~\cite{Grossman_StandardModel_2023} describes fundamental particles and their interactions, but it does not provide a complete description of nature. For example, it does not explain the nature of dark matter, the origin of neutrino masses, or the matter--antimatter asymmetry of the universe. Many \gls{bsm} theories and models have been developed to address these questions. Examples include:
+The \gls{sm} of elementary particles~\cite{Grossman_StandardModel_2023} describes fundamental particles and their interactions. However, it leaves several questions unanswered, including the nature of dark matter, the origin of neutrino masses, and the matter--antimatter asymmetry of the universe. Many \gls{bsm} theories and models have been proposed to address these questions. Examples include:
 
 \begin{itemize}
     \item Supersymmetric models, which introduce a superpartner for each \gls{sm} state and can provide dark matter candidates.
@@ -19,55 +19,55 @@ The \gls{sm} of elementary particles~\cite{Grossman_StandardModel_2023} describe
     \item Leptogenesis models, which connect neutrino masses and CP violation to the matter--antimatter asymmetry.
 \end{itemize}
 
-Particle accelerators are a major tool in searches for \gls{bsm} physics because they combine high collision energies with high luminosities. Examples include the Large Hadron Collider (LHC)~\cite{CERN_Courier_LHC_Run3}, with a collision energy of $13.6\,\mathrm{TeV}$ and an expected total integrated luminosity of $550\,\mathrm{fb}^{-1}$ since its first collisions, and the proposed FCC-ee~\cite{Benedikt_2026_FCC}, with energies from $90$ to $365\,\mathrm{GeV}$ and annual integrated luminosities from $0.67$ to $68\,\mathrm{ab}^{-1}$, depending on the interaction point.
+Particle accelerators combine high collision energies with high luminosities and are therefore a major tool for \gls{bsm} searches. The Large Hadron Collider (LHC)~\cite{CERN_Courier_LHC_Run3}, for example, operates at a collision energy of $13.6\,\mathrm{TeV}$, with an expected total integrated luminosity of $550\,\mathrm{fb}^{-1}$ since its first collisions. The proposed FCC-ee~\cite{Benedikt_2026_FCC} would cover energies from $90$ to $365\,\mathrm{GeV}$, with annual integrated luminosities from $0.67$ to $68\,\mathrm{ab}^{-1}$, depending on the interaction point.
 
-Since the discovery of the Higgs boson candidate, hundreds of searches using LHC data have found no compelling evidence for new processes beyond the \gls{sm}; see, for example, Ref.~\cite{PDG_2024} and the references therein. Nevertheless, only a small fraction of possible scenarios has been probed. For example, about $40\%$ of the pMSSM parameter points excluded by ATLAS evade the available simplified-model constraints~\cite{Ambrogi_2018_pMSSM_misses}. The large, complex datasets collected at colliders therefore remain a valuable resource for further searches.
+Since the discovery of the Higgs boson candidate, hundreds of searches using LHC data have found no compelling evidence for processes beyond the \gls{sm}; see, for example, Ref.~\cite{PDG_2024} and the references therein. Yet, only a small fraction of possible scenarios has been probed. About $40\%$ of the pMSSM parameter points excluded by ATLAS, for example, evade the available simplified-model constraints~\cite{Ambrogi_2018_pMSSM_misses}. The volume and complexity of collider data leave considerable scope for further searches.
 
-A conventional search for a specific \gls{bsm} model~\cite{ATLAS_Higgs_2012} involves several manual steps. These include deriving production mechanisms and decay modes of new particles, defining event selections to enhance the signal relative to the \gls{sm} background, quantifying systematic uncertainties, and constructing a statistical model. These steps require substantial time and effort while probing only a limited region of the possible \gls{bsm} scenarios.
+A conventional search for a specific \gls{bsm} model~\cite{ATLAS_Higgs_2012} requires several manual steps: deriving production mechanisms and decay modes of new particles, selecting events to enhance the signal relative to the \gls{sm} background, quantifying systematic uncertainties, and constructing a statistical model. These steps demand substantial time and effort, while each search probes a limited region of the possible \gls{bsm} scenarios.
 
-In previous work~\cite{Volkovich_2022_DDP, Birman_2022_Symmetries, LastDDPPaper}, we proposed our \gls{ddp} for model-agnostic searches to address these limitations. By scanning detector data for deviations from \gls{sm} predictions, this approach can identify starting points for further investigation. In particular, symmetries of the \gls{sm} impose selection rules and relations between observable processes, providing a reference against which to search for deviations.
+To address these limitations, we proposed the \gls{ddp} for model-agnostic searches in previous work~\cite{Volkovich_2022_DDP, Birman_2022_Symmetries, LastDDPPaper}. The approach scans detector data for deviations from \gls{sm} predictions to identify starting points for further investigation. In particular, \gls{sm} symmetries impose selection rules and relations between observable processes, providing a reference for testing deviations.
 
-Here, we generalize the symmetry method first proposed in Ref.~\cite{LastDDPPaper}. That work introduced the symmetrized formalism, a statistical method for comparing pairs of data samples.
+Here, we generalize the symmetry method of Ref.~\cite{LastDDPPaper}, which introduced the symmetrized formalism for statistical comparisons of sample pairs.
 
-We introduce mechanisms to handle the complexities of simulated data and use them to compare sample pairs expected to be symmetric under the \gls{sm}. These extensions allow us to examine multiple observables and model nuisance parameters to account for systematic effects on the samples.
+We extend the method to address the complexities of simulated data and compare sample pairs expected to respect a \gls{sm} symmetry. The extensions accommodate multiple observables and introduce nuisance parameters to describe systematic effects on the samples.
 
-We continue our investigation of the lepton sector in search of lepton flavor violation, a well-motivated target for \gls{bsm} searches suited to this method. We use CMS Open Data sample pairs selected by lepton flavor and expected to exhibit the corresponding \gls{sm} symmetry. The following sections provide the scientific background, hypothesis-testing framework, and prior work underlying this investigation.
+We continue the investigation of lepton flavor violation, a well-motivated target for \gls{bsm} searches suited to this method. We use CMS Open Data sample pairs selected by lepton flavor and expected to exhibit the corresponding \gls{sm} symmetry. Below, we review the scientific background, hypothesis-testing framework, and prior work underlying this study.
 
 \subsection{Scientific Background}
 
-The \gls{sm}~\cite{Grossman_StandardModel_2023} accounts for the strong, weak, electromagnetic and Yukawa interaction in nature. It postualtes the fields and the local symmetries imposed on the Lagrangian, and obtains the interactions, accidental symmetries and parameters that stem from its postulates.
+The \gls{sm}~\cite{Grossman_StandardModel_2023} describes the strong, weak, electromagnetic, and Yukawa interactions. Its field content and local symmetries constrain the Lagrangian, determining the interactions, accidental symmetries, and parameters of the model.
 
-We first formulate the total symmetry group under which the \gls{sm} is invariant:
+The \gls{sm} is invariant under the symmetry group
 
 \begin{equation}
     \label{eq:SM_symmetry_group}
     SU(3)_C \times SU(2)_L \times U(1)_Y
 \end{equation}
 
-\noindent along with tree fermion generations, each consisting of five representations:
+\noindent and contains three fermion generations, each consisting of five representations:
 
 \begin{equation}
     Q_{L_i}(3, 2)_{+1/6}, U_{R_i}(3, 1)_{+2/3}, D_{R_i}(3, 1)_{-1/3}, L_{L_i}(1, 2)_{-1/2}, E_{R_i}(1, 1)_{-1}
 \end{equation}
 
-\noindent for $i=1,2,3$. To this a scalar multiplet is added:
+\noindent for $i=1,2,3$, together with a scalar multiplet,
 
 \begin{equation}
     \phi(1, 2)_{+1/2}
 \end{equation}
 
-\noindent while the notation used is interpreted such that both scalars in the parentheses followed by the one subscript to them are the field's representation under the according symmetry groups in Eq.~\ref{eq:SM_symmetry_group}.
+\noindent The two numbers in parentheses and the subscript specify the field representation under the respective symmetry groups in Eq.~\ref{eq:SM_symmetry_group}.
 
-This leads to spontaneous symmetry breaking. It is defined that the \gls{sm} exhibits the breaking pattern:
+Spontaneous symmetry breaking in the \gls{sm} follows the pattern
 
 \begin{equation}
     \label{eq:sm_symmtery_breaking_pattern}
     SU(3)_C \times SU(2)_L \times U(1)_Y \to SU(3)_C \times U(1)_{EM}
 \end{equation}
 
-\noindent the new group being the electromagnetic group. The fermions that transform as singlets under the color group are called leptons.
+\noindent where the new group is the electromagnetic group. Fermions that are singlets under the color group are called leptons.
 
-Leptons appear in 3 generations, and have their masses arise from the Yukawa part of nature's Lagrangian:
+Leptons occur in three generations. Their masses arise from the Yukawa terms in the Lagrangian:
 
 \begin{equation}
     \label{eq:yukawa_lagrangian}
@@ -78,9 +78,9 @@ Leptons appear in 3 generations, and have their masses arise from the Yukawa par
     + \text{h.c.}
 \end{equation}
 
-\noindent where $i, j = 1, 2, 3$ are the flavor indices, the $Y$ matrices are the complex $3 \times 3$ Yukawa couplings for the up, down and lepton sectors of the model, accordingly. Without loss of generality, we can choose a basis in which the $Y^{e}$ is diagonal, for which the eigenstates are the \glspl{sm} leptons. The PMNS matrix, the leptonic mixing matrix, stems from $Y^e$.
+\noindent Here, $i, j = 1, 2, 3$ are flavor indices. The $Y$ matrices are the complex $3 \times 3$ Yukawa couplings for the up, down, and lepton sectors, respectively. Without loss of generality, a basis can be chosen in which $Y^{e}$ is diagonal; its eigenstates are the \glspl{sm} leptons. The leptonic mixing matrix, PMNS, stems from $Y^e$.
 
-The lepton left handed fields are denoted by:
+The left-handed lepton fields are denoted by
 
 \begin{equation}
     \label{eq:lepton_lh_fields}
@@ -98,14 +98,14 @@ The lepton left handed fields are denoted by:
     \end{pmatrix},
 \end{equation}
 
-\noindent and the right handed ones:
+\noindent and the right-handed fields by
 
 \begin{equation}
     \label{eq:lepton_rh_fields}
     e_R, \quad \mu_R, \quad \tau_R
 \end{equation}
 
-Since the neutrino fields have no right handed partners, they remain massless. Eventually, the \gls{sm} predicts the existance of the particles:
+The neutrino fields have no right-handed partners and therefore remain massless. The \gls{sm} thus predicts the following particles:
 
 \begin{itemize}
     \item electrons, $e^\pm$, and a corresponding massless electron neutrino, $\nu_e$.
@@ -115,30 +115,30 @@ Since the neutrino fields have no right handed partners, they remain massless. E
 
 \subsubsection{Neutrino Oscillations}
 
-An accidental symmetry of the \gls{sm} is the lepton flavor symmetrty:
+An accidental symmetry of the \gls{sm} is lepton flavor symmetry:
 
 \begin{equation}
     \label{eq:lepton_flavor_symmetry}
     U(1)_e \times U(1)_\mu \times U(1)_\tau.
 \end{equation}
 
-\noindent it constrains that the number of particles of each flavor is conserved throughout a process. This being said, evidence from the Kamiokande experiment~\cite{SuperKamiokande_1998_Oscillations} showed evidence that this is not the full description of nature. Running the detector experiment for 535 days, the team exhibits discrapency between the expected and the measured number $\nu_\mu$ that pass through the detector, and that this amount varies depending on the distacnce the particles travel from the sun. A possible explanation for this are "neutrino oscillations", the term coined to express that the PMNS matrix is not diagonal in the mass basis of the leptons, causing traveling leptons to change their mass state via the free space propagator.
+\noindent This symmetry requires conservation of the number of particles of each flavor in a process. Evidence from the Kamiokande experiment~\cite{SuperKamiokande_1998_Oscillations}, however, indicates that this description is incomplete. After 535 days of operation, the experiment reported a discrepancy between the expected and measured number of $\nu_\mu$ passing through the detector, with a dependence on the distance traveled from the sun. A possible explanation is neutrino oscillations: the PMNS matrix is not diagonal in the lepton mass basis, allowing propagating leptons to change their mass state through the free-space propagator.
 
 \subsection{Searches for Deviations from the Standard Model}
 
-In order to estimate from an experimental sample whether or not we're observing new physics, we need to formulate a hypothesis testing mechanism.
+To assess whether an experimental sample contains new physics, we formulate a hypothesis test.
 
-A hypothesis~\cite{Cowan_2013_Statistics_LHC} is a statement about the probability to find some sample $x$. $P(x|H)$ expresses the probability to find $x$ given that the hypothesis $H$ is true. The likelihood of the hypothesis is then, given a sample, $\likelihood(H|x) = P(x|H)$.
+A hypothesis~\cite{Cowan_2013_Statistics_LHC} specifies the probability of observing a sample $x$. The quantity $P(x|H)$ is the probability of $x$ when hypothesis $H$ is true. For a given sample, the likelihood is $\likelihood(H|x) = P(x|H)$.
 
-Considering a null hypothesis, $\nullhypothesis$, which we want to test, and an alternative signal hypothesis, $\hypothesis{1}$. The Neymann-Pearson lemma states that the most powerful test is the (inverse) log likelihood ratio, defined as:
+Consider a null hypothesis, $\nullhypothesis$, and an alternative signal hypothesis, $\hypothesis{1}$. The Neyman--Pearson lemma identifies the (inverse) log-likelihood ratio as the most powerful test:
 
 \begin{equation}
     \invllratio = 2 \log \dfrac{\likelihood(\hypothesis{1}|x)}{\likelihood(\nullhypothesis|x)}
 \end{equation}
 
-In our context, signal hypotheses are hypotheses spaces - parametrized by parameters of interest, $\param$. In addition, both the signal and the null hypotheses are parametrized by nuisance parameters, $\nparam$'s, that are not of interest for our hypothesis and represent system uncertainties.
+Here, the signal hypotheses form spaces parametrized by the parameters of interest, $\param$. Both the signal and null hypotheses also include nuisance parameters, $\nparam$, which describe systematic uncertainties and are not the quantities of interest.
 
-In this case, the log likelihood ratio would maximize over each hypothesis space to indicate which is more likely, and becomes:
+Maximizing the likelihood within each hypothesis space gives the comparison
 
 \begin{equation}
     \invllratio = 2 \log \left( \dfrac{\max\limits_{\param, \nparam} \likelihood({\param},{\nparam})}{\max\limits_{\nparam} \likelihood(\param = 0, {\nparam})} \right)
@@ -146,9 +146,9 @@ In this case, the log likelihood ratio would maximize over each hypothesis space
 
 \subsection{Previous Works of the Symmetrized Formalism}
 
-The symmetrized formalism, presented in \cite{Italian_no_1_Learning_New_Physics_from_a_Machine, Italian_no_2_Learning_New_Physics_from_an_Imperfect_Machine}, suggests a method to perform an agnostic new physics search based on known measures of likelihood ratio. They do this by comparing symmetric samples rather than modeling the physics of the background and signal channels. They did so by applying neural networks to solve complex minimization expressions while maintaining a great expressiveness of the signal and null hypotheses spaces.
+The symmetrized formalism presented in Refs.~\cite{Italian_no_1_Learning_New_Physics_from_a_Machine, Italian_no_2_Learning_New_Physics_from_an_Imperfect_Machine} provides a model-agnostic search for new physics based on likelihood ratios. It compares symmetric samples without modeling the physics of the background and signal channels. Neural networks perform the required minimization while retaining expressive signal and null hypothesis spaces.
 
-the goal of the method is to solve for maximization of the test statistic:
+The objective is to maximize the test statistic
 
 \begin{equation}
 \label{eq:italian_t_definition}
@@ -178,18 +178,18 @@ the goal of the method is to solve for maximization of the test statistic:
     } \right) .
 \end{equation}
 
-with $\mathbf{w}$ and $\nu$ the parameters of interest and the nuisance parameters accordingly, $\likelihood$ is the likelihood of a parametrized signal (null) hypothesis, $\mathrm{H}$ ($\mathrm{R}$), given the data sample, $\mathcal{D}$, and the auxiliary sample ,$\mathcal{A}$.
+Here, $\mathbf{w}$ and $\nu$ are the parameters of interest and nuisance parameters, respectively. The quantity $\likelihood$ denotes the likelihood of the parametrized signal (null) hypothesis, $\mathrm{H}$ ($\mathrm{R}$), given the data sample, $\mathcal{D}$, and auxiliary sample, $\mathcal{A}$.
 
-Hypotheses are formulated as:
+The hypotheses are related by
 
 \begin{equation}
     n(x|\mathrm{H}_{\mathbf{w}, \nu}) = e^{f(x;\mathbf{w}}n(x|\mathrm{R}_\nu)
 \end{equation}
 
-\noindent use the output of a neural network for $f$, allowing to later fit it to minimize a loss, extracted from the expressions in Equation~\ref{eq:italian_t_definition}. The exponantiated $f$ shifts a common "null" distribution, $n(x|\mathrm{R}_\nu)$, to allow for easy comparison between the two.
+\noindent The function $f$ is the output of a neural network fitted by minimizing a loss derived from Eq.~\ref{eq:italian_t_definition}. Exponentiating $f$ deforms the common null distribution, $n(x|\mathrm{R}_\nu)$, providing a direct comparison of the hypotheses.
 
-Our previous work \cite{LastDDPPaper} applies the symmetric formalism for samples of arbitrary sizes, removing the requirement for one of them to be significantly larger than the other, while solving several computational difficulties arose there.
+Our previous work~\cite{LastDDPPaper} extends the symmetric formalism to samples of arbitrary sizes. It removes the requirement that one sample be much larger than the other and addresses several computational difficulties encountered in the earlier formulation.
 
-with a similar test statistic objective, we redefined the hypothesis spaces as can be seen in Equation~\ref{eq:last_ddp_paper_hypotheses}. Maintaining the loss fitting mechanism for $f$ and $g$, we now have a two-fold hypothesis space, accounting for either sample's generating distribution. Both exponents modify a common reference distribution, $\refdist$, for straight-forward comparison.
+With a similar test-statistic objective, we redefine the hypothesis spaces as in Eq.~\ref{eq:last_ddp_paper_hypotheses}. Retaining the loss-based fits of $f$ and $g$ gives a two-part hypothesis space describing the generating distribution of each sample. Both exponents modify the common reference distribution, $\refdist$, allowing a direct comparison.
 
 \end{document}
