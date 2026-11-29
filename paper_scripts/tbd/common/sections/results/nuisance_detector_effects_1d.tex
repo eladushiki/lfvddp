@@ -16,7 +16,7 @@ We first include adjustable nuisance terms in the hypotheses (Eqs.~\ref{eq:sr_hy
 The nuisance parameters do not change the difference in dimensionality between the hypothesis spaces. We therefore expect convergence to a $\chi^2$ distribution with the same number of degrees of freedom as in Figure~\ref{fig:t_distribution_plot_reproduction}. Figure~\ref{fig:blank-background-with-nuisance} shows this behavior.
 
 \begin{figure}
-    \addgraph{common/sections/results/plot03-nuisance-enabled-background-only-t-dist-v7/t_distribution_plot_5965431250503226201.png}
+    \addgraph{common/sections/results/plot03-nuisance-enabled-background-only-t-dist-v11/t_distribution_plot_4039068911307169684.png}
     \caption{Background-only distribution of $t$ with nuisance parameter fitting enabled, corresponding to Figure~\ref{fig:t_distribution_plot_reproduction}.}
     \label{fig:blank-background-with-nuisance}
 \end{figure}
@@ -24,7 +24,7 @@ The nuisance parameters do not change the difference in dimensionality between t
 We then apply a slightly imperfect detector response to $\dataset{A}$. The nuisance parameters are fitted to account for the resulting differences between the samples. Figure~\ref{fig:detector_effect_with_nuisance_train} shows a single run, in which the two hypotheses are fitted simultaneously. Their predictions are overlaid on the individual-sample and reference histograms.
 
 \begin{figure}
-    \addgraph{common/sections/results/plot03.1-nuisance-enabled-background-only-single-run-v7/dataset_process_plot_-7909826948462366198.png}
+    \addgraph{common/sections/results/plot03.1-nuisance-enabled-background-only-single-run-v11/dataset_process_plot_5673270021636932910.png}
     \caption{An example of a fit with a detector efficiency as in Eq.~\ref{eq:detector_effect_explicit} for dataset $\dataset{A}$ (and perfect efficiency for $\dataset{B}$). The nuisance function is fitted using a fully connected 1-4-1 neural network. Top: normalized distributions of the \gls{sr}, \gls{cr}, together with the maximized hypotheses' predictions. Bottom left: both hypotheses' predictions over the \gls{sr} (as in Eq.~\ref{eq:sr_hypothesis_statement}). Bottom right: comparison of their predictions on the \gls{cr} (see Eq.~\ref{eq:cr_hypothesis_statement}).}
     \label{fig:detector_effect_with_nuisance_train}
 \end{figure}
@@ -32,7 +32,7 @@ We then apply a slightly imperfect detector response to $\dataset{A}$. The nuisa
 Figure~\ref{fig:detector_affected_significances} shows the estimated signal strengths, as in Figure~\ref{fig:observed_vs_injected_significances}, with the detector effect of Eq.~\ref{eq:detector_effect_explicit} and a fitted nuisance function.
 
 \begin{figure}
-    \addgraph{common/sections/results/plot04-imperfect-detector-significances-v7/performance_plot_-1764605811995605666.png}
+    \addgraph{common/sections/results/plot04-imperfect-detector-significances-v11/performance_plot_5495426555510278403.png}
     \caption{Observed vs injected significances while simulating an imperfect detector, as in Figure~\ref{fig:detector_effect_with_nuisance_train}.}
     \label{fig:detector_affected_significances}
 \end{figure}
